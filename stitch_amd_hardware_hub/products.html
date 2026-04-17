@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precision Hardware | Products</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #19191c;
+      --text: #f4f4f5;
+      --muted: #b8b8bc;
+      --primary: #ed1c24;
+      --primary-soft: #ff4a51;
+      --border: #2f2f35;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 75% 10%, rgba(237, 28, 36, 0.12), transparent 35%), var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 15, 16, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .brand span { color: var(--primary); }
+
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+      filter: drop-shadow(0 0 8px rgba(237, 28, 36, 0.5));
+    }
+
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: color .2s ease, background-color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: rgba(237, 28, 36, 0.16);
+    }
+
+    .nav-link-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-icon {
+      width: 14px;
+      height: 14px;
+      opacity: 0.9;
+    }
+
+    main { padding: 42px 0 40px; }
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); text-transform: uppercase; }
+    h2 { text-transform: uppercase; letter-spacing: .03em; font-size: 1.3rem; }
+    .muted { color: var(--muted); }
+
+    .catalog-hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(237, 28, 36, 0.2);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, rgba(16, 16, 19, 0.92), rgba(46, 12, 14, 0.88));
+      isolation: isolate;
+    }
+
+    .catalog-hero::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(237, 28, 36, 0.34), transparent 65%);
+      right: -90px;
+      top: -90px;
+      animation: heroOrb 6s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .catalog-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.1) 20%, transparent 30%);
+      transform: translateX(-120%);
+      animation: heroScan 5.4s linear infinite;
+      z-index: -1;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 16px;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .9rem;
+      transition: transform .2s ease, border-color .2s ease;
+      cursor: pointer;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chip-icon {
+      width: 14px;
+      height: 14px;
+      opacity: 0.95;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(237, 28, 36, 0.45);
+    }
+
+    .chip.active {
+      color: #fff;
+      border-color: rgba(237, 28, 36, 0.7);
+      background: rgba(237, 28, 36, 0.22);
+      box-shadow: 0 0 0 1px rgba(237, 28, 36, 0.2) inset;
+    }
+
+    .search-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .search-wrap input {
+      flex: 1 1 280px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s ease;
+    }
+
+    .search-wrap input:focus { border-color: rgba(237, 28, 36, 0.7); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-soft); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); background: rgba(237, 28, 36, 0.1); }
+
+    #catalogResultText {
+      margin: 8px 0 20px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      animation: cardGlow 4s ease-in-out infinite;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(237, 28, 36, .45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease;
+    }
+
+    .card:hover img { transform: scale(1.04); }
+
+    .card-body { padding: 14px; }
+    .price { color: var(--primary-soft); font-weight: 700; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fade-in { opacity: 0; animation: fadeIn .6s ease forwards; }
+    .delay-1 { animation-delay: .12s; }
+
+    .reveal { animation: reveal .55s ease both; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardGlow {
+      0%, 100% { border-color: var(--border); }
+      50% { border-color: rgba(237, 28, 36, 0.2); }
+    }
+
+    @keyframes heroOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-30px, 16px) scale(1.08); }
+    }
+
+    @keyframes heroScan {
+      from { transform: translateX(-130%); }
+      to { transform: translateX(130%); }
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 32px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav { min-height: 64px; }
+    }
+  </style>
+</head>
+<body data-page="products">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand brand-wrap" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 6h6v6H5zM13 6h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z" fill="currentColor"></path>
+        </svg>
+        <span>Precision <span>Hardware</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">
+          <span class="nav-link-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg>
+            Home
+          </span>
+        </a>
+        <a class="active" href="products.html">
+          <span class="nav-link-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            Products
+          </span>
+        </a>
+        <a href="cart.html">
+          <span class="nav-link-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L21 9H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="10" cy="20" r="1.5" fill="currentColor"></circle><circle cx="18" cy="20" r="1.5" fill="currentColor"></circle></svg>
+            Cart
+          </span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="fade-in" aria-labelledby="products-heading">
+      <div class="catalog-hero">
+        <h1 id="products-heading">Products Catalog</h1>
+        <p class="muted">Search and explore AMD-focused components for a complete build.</p>
+
+        <div class="toolbar" aria-label="Product categories">
+          <button class="chip active" type="button" data-category-filter="all" aria-label="Show all products" aria-pressed="true"><svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" stroke="currentColor" stroke-width="1.7"></path></svg>All</button>
+          <button class="chip" type="button" data-category-filter="cpu" aria-label="Filter CPUs" aria-pressed="false"><svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.7"></rect><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>CPU</button>
+          <button class="chip" type="button" data-category-filter="gpu" aria-label="Filter GPUs" aria-pressed="false"><svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.7"></rect><circle cx="9" cy="12" r="2.2" stroke="currentColor" stroke-width="1.5"></circle><circle cx="15.5" cy="12" r="2.2" stroke="currentColor" stroke-width="1.5"></circle></svg>GPU</button>
+          <button class="chip" type="button" data-category-filter="motherboard" aria-label="Filter motherboards" aria-pressed="false"><svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.7"></rect><rect x="8" y="7" width="5" height="5" stroke="currentColor" stroke-width="1.5"></rect><path d="M8 14h8M8 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Motherboard</button>
+          <button class="chip" type="button" data-category-filter="memory" aria-label="Filter memory" aria-pressed="false"><svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h16v6H4z" stroke="currentColor" stroke-width="1.7"></path><path d="M7 9V7M10 9V7M13 9V7M16 9V7M7 17v-2M10 17v-2M13 17v-2M16 17v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Memory</button>
+          <button class="chip" type="button" data-category-filter="storage" aria-label="Filter storage" aria-pressed="false"><svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.7"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" stroke="currentColor" stroke-width="1.7"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" stroke-width="1.7"></path></svg>Storage</button>
+          <button class="chip" type="button" data-category-filter="laptop" aria-label="Filter laptops" aria-pressed="false"><svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="6" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.7"></rect><path d="M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Laptop</button>
+        </div>
+      </div>
+
+      <div class="search-wrap fade-in delay-1">
+        <input id="catalogSearchInput" type="text" placeholder="Search products (example: ryzen, gpu, motherboard)" aria-label="Search products">
+        <button id="catalogSearchBtn" class="btn btn-primary" aria-label="Search in products catalog"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.8"></circle><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Search</button>
+        <button id="catalogClearBtn" class="btn btn-ghost" aria-label="Clear product search"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Clear</button>
+      </div>
+      <p id="catalogResultText" aria-live="polite"></p>
+
+      <section id="catalogGrid" class="grid" aria-label="Products list"></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Eleven product entries with category chips, search filtering, and cart actions are active on this page.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
