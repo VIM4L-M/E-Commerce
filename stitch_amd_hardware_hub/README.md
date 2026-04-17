@@ -14,3 +14,9 @@ Clean AMD-themed static e-commerce demo.
 ## Run
 
 Open `index.html` directly in a browser.
+
+Or run with npm scripts:
+
+1. `npm install`
+2. `npm run dev`
+3. Open `http://localhost:5173/index.html`
